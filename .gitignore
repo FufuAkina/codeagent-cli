@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+.codeagent/
+.codeagent-demo-*/
+.codeagent-test-*/
+.env
+.env.*
