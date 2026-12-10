@@ -30,7 +30,6 @@ flowchart LR
     D -->|否| F([返回答复])
     classDef base fill:#ffffff,stroke:#202020,color:#111111,stroke-width:1.5px;
     class U,H,M,D,T,F base;
-    linkStyle default stroke:#404040;
 ```
 
 最小版本只需维护消息历史、工具定义和一个循环：模型选择动作，宿主执行动作，再把结果交回模型。
@@ -79,7 +78,6 @@ flowchart LR
     M -->|召回内容与注入顺序| P
     classDef highlight fill:#fff3f3,stroke:#cb4b4b,color:#842d2d,stroke-width:1.5px;
     class T,C,M,P highlight;
-    linkStyle default stroke:#b25a5a;
 ```
 
 四项增强分别落在工具执行与声明、请求历史重组、项目状态存储和请求前缀诊断中；图中箭头表示联动关系，具体机制见下文。
