@@ -40,10 +40,10 @@ class ContextTests(unittest.TestCase):
                 'user',
                 messages=[{'role': 'user', 'content': 'Do not change the public API.'}],
             )
-            for _ in range(4):
+            for _ in range(6):
                 session.record(
                     'answer',
-                    messages=[{'role': 'assistant', 'content': 'old analysis ' * 31}],
+                    messages=[{'role': 'assistant', 'content': 'old analysis ' * 25}],
                 )
             call = ToolCall('last', 'read_file', '{"path":"answer.txt"}')
             latest = [
@@ -55,7 +55,7 @@ class ContextTests(unittest.TestCase):
                 {'role': 'tool', 'tool_call_id': 'last', 'content': 'fresh evidence'},
             ]
             tail_id = session.record('exchange', messages=latest)
-            context = ContextWindow(max_chars=1850, keep_recent=3)
+            context = ContextWindow(max_chars=1550)
             messages = context.prepare(
                 session, 'system', [], lambda _: 'Prior work verified; continue.'
             )

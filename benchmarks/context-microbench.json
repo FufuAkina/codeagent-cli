@@ -1,0 +1,3260 @@
+{
+  "scope": "scripted responses and real local log reads; simulated 40ms agent/25ms summary latency; serialized input characters including every summary call, not API tokens or LLM accuracy",
+  "logs": 12,
+  "input_hard_chars": 7200,
+  "input_soft_chars": 6300,
+  "result_modes": [
+    {
+      "mode": "summary-only",
+      "passed_runs": 3,
+      "runs": 3,
+      "median": {
+        "elapsed_ms": 864.704,
+        "total_input_chars": 82124,
+        "agent_input_chars": 57352,
+        "summary_input_chars": 24772,
+        "sync_summary_calls": 7,
+        "background_summary_calls": 0,
+        "sync_compactions": 7,
+        "memory_compactions": 0,
+        "offloaded_results": 0,
+        "context_prepare_ms": 212.271,
+        "compaction_prepare_ms": 210.546,
+        "memory_drain_ms": 0
+      },
+      "samples": [
+        {
+          "sample": 1,
+          "passed": true,
+          "answer": "Recovered R17-VERIFIED; public API unchanged.",
+          "error": "",
+          "elapsed_ms": 850.99,
+          "total_input_chars": 82124,
+          "agent_input_chars": 57352,
+          "summary_input_chars": 24772,
+          "agent_requests": 14,
+          "sync_summary_calls": 7,
+          "background_summary_calls": 0,
+          "sync_compactions": 7,
+          "memory_compactions": 0,
+          "discarded_memory_jobs": 0,
+          "offloaded_results": 0,
+          "context_prepare_ms": 212.271,
+          "compaction_prepare_ms": 210.546,
+          "memory_drain_ms": 0,
+          "requests": [
+            {
+              "purpose": "agent",
+              "round": 1,
+              "input_chars": 1448,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 1448,
+                "micro_chars": 1448,
+                "final_chars": 1448,
+                "prepare_ms": 0.073
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 2,
+              "input_chars": 2619,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 2619,
+                "micro_chars": 2619,
+                "final_chars": 2619,
+                "prepare_ms": 0.067
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 3,
+              "input_chars": 4737,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 4737,
+                "micro_chars": 4737,
+                "final_chars": 4737,
+                "prepare_ms": 0.088
+              }
+            },
+            {
+              "purpose": "summary",
+              "round": 4,
+              "input_chars": 4267
+            },
+            {
+              "purpose": "agent",
+              "round": 4,
+              "input_chars": 3137,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "sync",
+                "through_id": 7,
+                "summary_calls": 1,
+                "raw_chars": 6309,
+                "micro_chars": 6309,
+                "final_chars": 3137,
+                "prepare_ms": 27.187
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 5,
+              "input_chars": 4501,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 7,
+                "summary_calls": 0,
+                "raw_chars": 4501,
+                "micro_chars": 4501,
+                "final_chars": 4501,
+                "prepare_ms": 0.173
+              }
+            },
+            {
+              "purpose": "summary",
+              "round": 6,
+              "input_chars": 3812
+            },
+            {
+              "purpose": "agent",
+              "round": 6,
+              "input_chars": 3713,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "sync",
+                "through_id": 16,
+                "summary_calls": 1,
+                "raw_chars": 6619,
+                "micro_chars": 6619,
+                "final_chars": 3713,
+                "prepare_ms": 27.502
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 7,
+              "input_chars": 5285,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 16,
+                "summary_calls": 0,
+                "raw_chars": 5285,
+                "micro_chars": 5285,
+                "final_chars": 5285,
+                "prepare_ms": 0.096
+              }
+            },
+            {
+              "purpose": "summary",
+              "round": 8,
+              "input_chars": 2909
+            },
+            {
+              "purpose": "agent",
+              "round": 8,
+              "input_chars": 4546,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "sync",
+                "through_id": 19,
+                "summary_calls": 1,
+                "raw_chars": 6649,
+                "micro_chars": 6649,
+                "final_chars": 4546,
+                "prepare_ms": 30.286
+              }
+            },
+            {
+              "purpose": "summary",
+              "round": 9,
+              "input_chars": 3869
+            },
+            {
+              "purpose": "agent",
+              "round": 9,
+              "input_chars": 3758,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "sync",
+                "through_id": 28,
+                "summary_calls": 1,
+                "raw_chars": 6664,
+                "micro_chars": 6664,
+                "final_chars": 3758,
+                "prepare_ms": 30.524
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 10,
+              "input_chars": 5330,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 28,
+                "summary_calls": 0,
+                "raw_chars": 5330,
+                "micro_chars": 5330,
+                "final_chars": 5330,
+                "prepare_ms": 0.301
+              }
+            },
+            {
+              "purpose": "summary",
+              "round": 11,
+              "input_chars": 2966
+            },
+            {
+              "purpose": "agent",
+              "round": 11,
+              "input_chars": 4591,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "sync",
+                "through_id": 34,
+                "summary_calls": 1,
+                "raw_chars": 6694,
+                "micro_chars": 6694,
+                "final_chars": 4591,
+                "prepare_ms": 31.937
+              }
+            },
+            {
+              "purpose": "summary",
+              "round": 12,
+              "input_chars": 3926
+            },
+            {
+              "purpose": "agent",
+              "round": 12,
+              "input_chars": 3803,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "sync",
+                "through_id": 43,
+                "summary_calls": 1,
+                "raw_chars": 6709,
+                "micro_chars": 6709,
+                "final_chars": 3803,
+                "prepare_ms": 31.6
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 13,
+              "input_chars": 5375,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 43,
+                "summary_calls": 0,
+                "raw_chars": 5375,
+                "micro_chars": 5375,
+                "final_chars": 5375,
+                "prepare_ms": 0.927
+              }
+            },
+            {
+              "purpose": "summary",
+              "round": 14,
+              "input_chars": 3023
+            },
+            {
+              "purpose": "agent",
+              "round": 14,
+              "input_chars": 4509,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "sync",
+                "through_id": 49,
+                "summary_calls": 1,
+                "raw_chars": 6612,
+                "micro_chars": 6612,
+                "final_chars": 4509,
+                "prepare_ms": 31.51
+              }
+            }
+          ],
+          "boundaries": [
+            {
+              "method": "sync",
+              "through_id": 7,
+              "retained_event_ids": [
+                10
+              ],
+              "before_chars": 6309,
+              "after_chars": 3137
+            },
+            {
+              "method": "sync",
+              "through_id": 16,
+              "retained_event_ids": [
+                19
+              ],
+              "before_chars": 6619,
+              "after_chars": 3713
+            },
+            {
+              "method": "sync",
+              "through_id": 19,
+              "retained_event_ids": [
+                25,
+                28
+              ],
+              "before_chars": 6649,
+              "after_chars": 4546
+            },
+            {
+              "method": "sync",
+              "through_id": 28,
+              "retained_event_ids": [
+                34
+              ],
+              "before_chars": 6664,
+              "after_chars": 3758
+            },
+            {
+              "method": "sync",
+              "through_id": 34,
+              "retained_event_ids": [
+                40,
+                43
+              ],
+              "before_chars": 6694,
+              "after_chars": 4591
+            },
+            {
+              "method": "sync",
+              "through_id": 43,
+              "retained_event_ids": [
+                49
+              ],
+              "before_chars": 6709,
+              "after_chars": 3803
+            },
+            {
+              "method": "sync",
+              "through_id": 49,
+              "retained_event_ids": [
+                55,
+                58
+              ],
+              "before_chars": 6612,
+              "after_chars": 4509
+            }
+          ]
+        },
+        {
+          "sample": 2,
+          "passed": true,
+          "answer": "Recovered R17-VERIFIED; public API unchanged.",
+          "error": "",
+          "elapsed_ms": 894.933,
+          "total_input_chars": 82124,
+          "agent_input_chars": 57352,
+          "summary_input_chars": 24772,
+          "agent_requests": 14,
+          "sync_summary_calls": 7,
+          "background_summary_calls": 0,
+          "sync_compactions": 7,
+          "memory_compactions": 0,
+          "discarded_memory_jobs": 0,
+          "offloaded_results": 0,
+          "context_prepare_ms": 212.974,
+          "compaction_prepare_ms": 210.573,
+          "memory_drain_ms": 0,
+          "requests": [
+            {
+              "purpose": "agent",
+              "round": 1,
+              "input_chars": 1448,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 1448,
+                "micro_chars": 1448,
+                "final_chars": 1448,
+                "prepare_ms": 0.095
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 2,
+              "input_chars": 2619,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 2619,
+                "micro_chars": 2619,
+                "final_chars": 2619,
+                "prepare_ms": 0.116
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 3,
+              "input_chars": 4737,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 4737,
+                "micro_chars": 4737,
+                "final_chars": 4737,
+                "prepare_ms": 0.391
+              }
+            },
+            {
+              "purpose": "summary",
+              "round": 4,
+              "input_chars": 4267
+            },
+            {
+              "purpose": "agent",
+              "round": 4,
+              "input_chars": 3137,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "sync",
+                "through_id": 7,
+                "summary_calls": 1,
+                "raw_chars": 6309,
+                "micro_chars": 6309,
+                "final_chars": 3137,
+                "prepare_ms": 31.142
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 5,
+              "input_chars": 4501,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 7,
+                "summary_calls": 0,
+                "raw_chars": 4501,
+                "micro_chars": 4501,
+                "final_chars": 4501,
+                "prepare_ms": 0.453
+              }
+            },
+            {
+              "purpose": "summary",
+              "round": 6,
+              "input_chars": 3812
+            },
+            {
+              "purpose": "agent",
+              "round": 6,
+              "input_chars": 3713,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "sync",
+                "through_id": 16,
+                "summary_calls": 1,
+                "raw_chars": 6619,
+                "micro_chars": 6619,
+                "final_chars": 3713,
+                "prepare_ms": 31.784
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 7,
+              "input_chars": 5285,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 16,
+                "summary_calls": 0,
+                "raw_chars": 5285,
+                "micro_chars": 5285,
+                "final_chars": 5285,
+                "prepare_ms": 0.608
+              }
+            },
+            {
+              "purpose": "summary",
+              "round": 8,
+              "input_chars": 2909
+            },
+            {
+              "purpose": "agent",
+              "round": 8,
+              "input_chars": 4546,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "sync",
+                "through_id": 19,
+                "summary_calls": 1,
+                "raw_chars": 6649,
+                "micro_chars": 6649,
+                "final_chars": 4546,
+                "prepare_ms": 30.886
+              }
+            },
+            {
+              "purpose": "summary",
+              "round": 9,
+              "input_chars": 3869
+            },
+            {
+              "purpose": "agent",
+              "round": 9,
+              "input_chars": 3758,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "sync",
+                "through_id": 28,
+                "summary_calls": 1,
+                "raw_chars": 6664,
+                "micro_chars": 6664,
+                "final_chars": 3758,
+                "prepare_ms": 29.996
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 10,
+              "input_chars": 5330,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 28,
+                "summary_calls": 0,
+                "raw_chars": 5330,
+                "micro_chars": 5330,
+                "final_chars": 5330,
+                "prepare_ms": 0.102
+              }
+            },
+            {
+              "purpose": "summary",
+              "round": 11,
+              "input_chars": 2966
+            },
+            {
+              "purpose": "agent",
+              "round": 11,
+              "input_chars": 4591,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "sync",
+                "through_id": 34,
+                "summary_calls": 1,
+                "raw_chars": 6694,
+                "micro_chars": 6694,
+                "final_chars": 4591,
+                "prepare_ms": 28.11
+              }
+            },
+            {
+              "purpose": "summary",
+              "round": 12,
+              "input_chars": 3926
+            },
+            {
+              "purpose": "agent",
+              "round": 12,
+              "input_chars": 3803,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "sync",
+                "through_id": 43,
+                "summary_calls": 1,
+                "raw_chars": 6709,
+                "micro_chars": 6709,
+                "final_chars": 3803,
+                "prepare_ms": 29.694
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 13,
+              "input_chars": 5375,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 43,
+                "summary_calls": 0,
+                "raw_chars": 5375,
+                "micro_chars": 5375,
+                "final_chars": 5375,
+                "prepare_ms": 0.636
+              }
+            },
+            {
+              "purpose": "summary",
+              "round": 14,
+              "input_chars": 3023
+            },
+            {
+              "purpose": "agent",
+              "round": 14,
+              "input_chars": 4509,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "sync",
+                "through_id": 49,
+                "summary_calls": 1,
+                "raw_chars": 6612,
+                "micro_chars": 6612,
+                "final_chars": 4509,
+                "prepare_ms": 28.961
+              }
+            }
+          ],
+          "boundaries": [
+            {
+              "method": "sync",
+              "through_id": 7,
+              "retained_event_ids": [
+                10
+              ],
+              "before_chars": 6309,
+              "after_chars": 3137
+            },
+            {
+              "method": "sync",
+              "through_id": 16,
+              "retained_event_ids": [
+                19
+              ],
+              "before_chars": 6619,
+              "after_chars": 3713
+            },
+            {
+              "method": "sync",
+              "through_id": 19,
+              "retained_event_ids": [
+                25,
+                28
+              ],
+              "before_chars": 6649,
+              "after_chars": 4546
+            },
+            {
+              "method": "sync",
+              "through_id": 28,
+              "retained_event_ids": [
+                34
+              ],
+              "before_chars": 6664,
+              "after_chars": 3758
+            },
+            {
+              "method": "sync",
+              "through_id": 34,
+              "retained_event_ids": [
+                40,
+                43
+              ],
+              "before_chars": 6694,
+              "after_chars": 4591
+            },
+            {
+              "method": "sync",
+              "through_id": 43,
+              "retained_event_ids": [
+                49
+              ],
+              "before_chars": 6709,
+              "after_chars": 3803
+            },
+            {
+              "method": "sync",
+              "through_id": 49,
+              "retained_event_ids": [
+                55,
+                58
+              ],
+              "before_chars": 6612,
+              "after_chars": 4509
+            }
+          ]
+        },
+        {
+          "sample": 3,
+          "passed": true,
+          "answer": "Recovered R17-VERIFIED; public API unchanged.",
+          "error": "",
+          "elapsed_ms": 864.704,
+          "total_input_chars": 82124,
+          "agent_input_chars": 57352,
+          "summary_input_chars": 24772,
+          "agent_requests": 14,
+          "sync_summary_calls": 7,
+          "background_summary_calls": 0,
+          "sync_compactions": 7,
+          "memory_compactions": 0,
+          "discarded_memory_jobs": 0,
+          "offloaded_results": 0,
+          "context_prepare_ms": 207.749,
+          "compaction_prepare_ms": 206.634,
+          "memory_drain_ms": 0,
+          "requests": [
+            {
+              "purpose": "agent",
+              "round": 1,
+              "input_chars": 1448,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 1448,
+                "micro_chars": 1448,
+                "final_chars": 1448,
+                "prepare_ms": 0.099
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 2,
+              "input_chars": 2619,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 2619,
+                "micro_chars": 2619,
+                "final_chars": 2619,
+                "prepare_ms": 0.471
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 3,
+              "input_chars": 4737,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 4737,
+                "micro_chars": 4737,
+                "final_chars": 4737,
+                "prepare_ms": 0.094
+              }
+            },
+            {
+              "purpose": "summary",
+              "round": 4,
+              "input_chars": 4267
+            },
+            {
+              "purpose": "agent",
+              "round": 4,
+              "input_chars": 3137,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "sync",
+                "through_id": 7,
+                "summary_calls": 1,
+                "raw_chars": 6309,
+                "micro_chars": 6309,
+                "final_chars": 3137,
+                "prepare_ms": 26.972
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 5,
+              "input_chars": 4501,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 7,
+                "summary_calls": 0,
+                "raw_chars": 4501,
+                "micro_chars": 4501,
+                "final_chars": 4501,
+                "prepare_ms": 0.152
+              }
+            },
+            {
+              "purpose": "summary",
+              "round": 6,
+              "input_chars": 3812
+            },
+            {
+              "purpose": "agent",
+              "round": 6,
+              "input_chars": 3713,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "sync",
+                "through_id": 16,
+                "summary_calls": 1,
+                "raw_chars": 6619,
+                "micro_chars": 6619,
+                "final_chars": 3713,
+                "prepare_ms": 30.599
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 7,
+              "input_chars": 5285,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 16,
+                "summary_calls": 0,
+                "raw_chars": 5285,
+                "micro_chars": 5285,
+                "final_chars": 5285,
+                "prepare_ms": 0.095
+              }
+            },
+            {
+              "purpose": "summary",
+              "round": 8,
+              "input_chars": 2909
+            },
+            {
+              "purpose": "agent",
+              "round": 8,
+              "input_chars": 4546,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "sync",
+                "through_id": 19,
+                "summary_calls": 1,
+                "raw_chars": 6649,
+                "micro_chars": 6649,
+                "final_chars": 4546,
+                "prepare_ms": 31.696
+              }
+            },
+            {
+              "purpose": "summary",
+              "round": 9,
+              "input_chars": 3869
+            },
+            {
+              "purpose": "agent",
+              "round": 9,
+              "input_chars": 3758,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "sync",
+                "through_id": 28,
+                "summary_calls": 1,
+                "raw_chars": 6664,
+                "micro_chars": 6664,
+                "final_chars": 3758,
+                "prepare_ms": 28.14
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 10,
+              "input_chars": 5330,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 28,
+                "summary_calls": 0,
+                "raw_chars": 5330,
+                "micro_chars": 5330,
+                "final_chars": 5330,
+                "prepare_ms": 0.111
+              }
+            },
+            {
+              "purpose": "summary",
+              "round": 11,
+              "input_chars": 2966
+            },
+            {
+              "purpose": "agent",
+              "round": 11,
+              "input_chars": 4591,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "sync",
+                "through_id": 34,
+                "summary_calls": 1,
+                "raw_chars": 6694,
+                "micro_chars": 6694,
+                "final_chars": 4591,
+                "prepare_ms": 28.033
+              }
+            },
+            {
+              "purpose": "summary",
+              "round": 12,
+              "input_chars": 3926
+            },
+            {
+              "purpose": "agent",
+              "round": 12,
+              "input_chars": 3803,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "sync",
+                "through_id": 43,
+                "summary_calls": 1,
+                "raw_chars": 6709,
+                "micro_chars": 6709,
+                "final_chars": 3803,
+                "prepare_ms": 30.977
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 13,
+              "input_chars": 5375,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 43,
+                "summary_calls": 0,
+                "raw_chars": 5375,
+                "micro_chars": 5375,
+                "final_chars": 5375,
+                "prepare_ms": 0.093
+              }
+            },
+            {
+              "purpose": "summary",
+              "round": 14,
+              "input_chars": 3023
+            },
+            {
+              "purpose": "agent",
+              "round": 14,
+              "input_chars": 4509,
+              "context": {
+                "strategy": "summary",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "sync",
+                "through_id": 49,
+                "summary_calls": 1,
+                "raw_chars": 6612,
+                "micro_chars": 6612,
+                "final_chars": 4509,
+                "prepare_ms": 30.217
+              }
+            }
+          ],
+          "boundaries": [
+            {
+              "method": "sync",
+              "through_id": 7,
+              "retained_event_ids": [
+                10
+              ],
+              "before_chars": 6309,
+              "after_chars": 3137
+            },
+            {
+              "method": "sync",
+              "through_id": 16,
+              "retained_event_ids": [
+                19
+              ],
+              "before_chars": 6619,
+              "after_chars": 3713
+            },
+            {
+              "method": "sync",
+              "through_id": 19,
+              "retained_event_ids": [
+                25,
+                28
+              ],
+              "before_chars": 6649,
+              "after_chars": 4546
+            },
+            {
+              "method": "sync",
+              "through_id": 28,
+              "retained_event_ids": [
+                34
+              ],
+              "before_chars": 6664,
+              "after_chars": 3758
+            },
+            {
+              "method": "sync",
+              "through_id": 34,
+              "retained_event_ids": [
+                40,
+                43
+              ],
+              "before_chars": 6694,
+              "after_chars": 4591
+            },
+            {
+              "method": "sync",
+              "through_id": 43,
+              "retained_event_ids": [
+                49
+              ],
+              "before_chars": 6709,
+              "after_chars": 3803
+            },
+            {
+              "method": "sync",
+              "through_id": 49,
+              "retained_event_ids": [
+                55,
+                58
+              ],
+              "before_chars": 6612,
+              "after_chars": 4509
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "layered",
+      "passed_runs": 3,
+      "runs": 3,
+      "median": {
+        "elapsed_ms": 789.268,
+        "total_input_chars": 75198,
+        "agent_input_chars": 59540,
+        "summary_input_chars": 15658,
+        "sync_summary_calls": 3,
+        "background_summary_calls": 0,
+        "sync_compactions": 2,
+        "memory_compactions": 0,
+        "offloaded_results": 4,
+        "context_prepare_ms": 95.808,
+        "compaction_prepare_ms": 91.467,
+        "memory_drain_ms": 0
+      },
+      "samples": [
+        {
+          "sample": 1,
+          "passed": true,
+          "answer": "Recovered R17-VERIFIED; public API unchanged.",
+          "error": "",
+          "elapsed_ms": 789.268,
+          "total_input_chars": 75198,
+          "agent_input_chars": 59540,
+          "summary_input_chars": 15658,
+          "agent_requests": 14,
+          "sync_summary_calls": 3,
+          "background_summary_calls": 0,
+          "sync_compactions": 2,
+          "memory_compactions": 0,
+          "discarded_memory_jobs": 0,
+          "offloaded_results": 4,
+          "context_prepare_ms": 96.338,
+          "compaction_prepare_ms": 91.646,
+          "memory_drain_ms": 0,
+          "requests": [
+            {
+              "purpose": "agent",
+              "round": 1,
+              "input_chars": 1448,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 1448,
+                "micro_chars": 1448,
+                "final_chars": 1448,
+                "prepare_ms": 0.066
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 2,
+              "input_chars": 2619,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 2619,
+                "micro_chars": 2619,
+                "final_chars": 2619,
+                "prepare_ms": 0.072
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 3,
+              "input_chars": 3111,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 3111,
+                "micro_chars": 3111,
+                "final_chars": 3111,
+                "prepare_ms": 0.145
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 4,
+              "input_chars": 3870,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 1,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 4683,
+                "micro_chars": 3870,
+                "final_chars": 3870,
+                "prepare_ms": 0.576
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 5,
+              "input_chars": 5234,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 1,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 6047,
+                "micro_chars": 5234,
+                "final_chars": 5234,
+                "prepare_ms": 0.188
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 6,
+              "input_chars": 4513,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 2,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 6539,
+                "micro_chars": 4513,
+                "final_chars": 4513,
+                "prepare_ms": 0.14
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 7,
+              "input_chars": 5080,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 3,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 8111,
+                "micro_chars": 5080,
+                "final_chars": 5080,
+                "prepare_ms": 0.726
+              }
+            },
+            {
+              "purpose": "summary",
+              "round": 8,
+              "input_chars": 6526
+            },
+            {
+              "purpose": "agent",
+              "round": 8,
+              "input_chars": 4546,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 3,
+                "notices_trimmed": 0,
+                "compaction": "sync",
+                "through_id": 16,
+                "summary_calls": 1,
+                "raw_chars": 9475,
+                "micro_chars": 6444,
+                "final_chars": 4546,
+                "prepare_ms": 33.702
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 9,
+              "input_chars": 3825,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 1,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 16,
+                "summary_calls": 0,
+                "raw_chars": 5038,
+                "micro_chars": 3825,
+                "final_chars": 3825,
+                "prepare_ms": 0.134
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 10,
+              "input_chars": 4392,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 2,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 16,
+                "summary_calls": 0,
+                "raw_chars": 6610,
+                "micro_chars": 4392,
+                "final_chars": 4392,
+                "prepare_ms": 1.268
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 11,
+              "input_chars": 5756,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 2,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 16,
+                "summary_calls": 0,
+                "raw_chars": 7974,
+                "micro_chars": 5756,
+                "final_chars": 5756,
+                "prepare_ms": 1.047
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 12,
+              "input_chars": 5035,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 3,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 16,
+                "summary_calls": 0,
+                "raw_chars": 8466,
+                "micro_chars": 5035,
+                "final_chars": 5035,
+                "prepare_ms": 0.164
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 13,
+              "input_chars": 5602,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 4,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 16,
+                "summary_calls": 0,
+                "raw_chars": 10038,
+                "micro_chars": 5602,
+                "final_chars": 5602,
+                "prepare_ms": 0.166
+              }
+            },
+            {
+              "purpose": "summary",
+              "round": 14,
+              "input_chars": 6223
+            },
+            {
+              "purpose": "summary",
+              "round": 14,
+              "input_chars": 2909
+            },
+            {
+              "purpose": "agent",
+              "round": 14,
+              "input_chars": 4509,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 4,
+                "notices_trimmed": 0,
+                "compaction": "sync",
+                "through_id": 37,
+                "summary_calls": 2,
+                "raw_chars": 11275,
+                "micro_chars": 6839,
+                "final_chars": 4509,
+                "prepare_ms": 57.944
+              }
+            }
+          ],
+          "boundaries": [
+            {
+              "method": "sync",
+              "through_id": 16,
+              "retained_event_ids": [
+                19,
+                22
+              ],
+              "before_chars": 6444,
+              "after_chars": 4546
+            },
+            {
+              "method": "sync",
+              "through_id": 37,
+              "retained_event_ids": [
+                40,
+                43
+              ],
+              "before_chars": 6839,
+              "after_chars": 4509
+            }
+          ]
+        },
+        {
+          "sample": 2,
+          "passed": true,
+          "answer": "Recovered R17-VERIFIED; public API unchanged.",
+          "error": "",
+          "elapsed_ms": 804.484,
+          "total_input_chars": 75198,
+          "agent_input_chars": 59540,
+          "summary_input_chars": 15658,
+          "agent_requests": 14,
+          "sync_summary_calls": 3,
+          "background_summary_calls": 0,
+          "sync_compactions": 2,
+          "memory_compactions": 0,
+          "discarded_memory_jobs": 0,
+          "offloaded_results": 4,
+          "context_prepare_ms": 94.408,
+          "compaction_prepare_ms": 90.76,
+          "memory_drain_ms": 0,
+          "requests": [
+            {
+              "purpose": "agent",
+              "round": 1,
+              "input_chars": 1448,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 1448,
+                "micro_chars": 1448,
+                "final_chars": 1448,
+                "prepare_ms": 0.086
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 2,
+              "input_chars": 2619,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 2619,
+                "micro_chars": 2619,
+                "final_chars": 2619,
+                "prepare_ms": 0.088
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 3,
+              "input_chars": 3111,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 3111,
+                "micro_chars": 3111,
+                "final_chars": 3111,
+                "prepare_ms": 0.376
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 4,
+              "input_chars": 3870,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 1,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 4683,
+                "micro_chars": 3870,
+                "final_chars": 3870,
+                "prepare_ms": 0.508
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 5,
+              "input_chars": 5234,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 1,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 6047,
+                "micro_chars": 5234,
+                "final_chars": 5234,
+                "prepare_ms": 0.401
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 6,
+              "input_chars": 4513,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 2,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 6539,
+                "micro_chars": 4513,
+                "final_chars": 4513,
+                "prepare_ms": 0.199
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 7,
+              "input_chars": 5080,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 3,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 8111,
+                "micro_chars": 5080,
+                "final_chars": 5080,
+                "prepare_ms": 0.235
+              }
+            },
+            {
+              "purpose": "summary",
+              "round": 8,
+              "input_chars": 6526
+            },
+            {
+              "purpose": "agent",
+              "round": 8,
+              "input_chars": 4546,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 3,
+                "notices_trimmed": 0,
+                "compaction": "sync",
+                "through_id": 16,
+                "summary_calls": 1,
+                "raw_chars": 9475,
+                "micro_chars": 6444,
+                "final_chars": 4546,
+                "prepare_ms": 27.665
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 9,
+              "input_chars": 3825,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 1,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 16,
+                "summary_calls": 0,
+                "raw_chars": 5038,
+                "micro_chars": 3825,
+                "final_chars": 3825,
+                "prepare_ms": 0.165
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 10,
+              "input_chars": 4392,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 2,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 16,
+                "summary_calls": 0,
+                "raw_chars": 6610,
+                "micro_chars": 4392,
+                "final_chars": 4392,
+                "prepare_ms": 0.562
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 11,
+              "input_chars": 5756,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 2,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 16,
+                "summary_calls": 0,
+                "raw_chars": 7974,
+                "micro_chars": 5756,
+                "final_chars": 5756,
+                "prepare_ms": 0.583
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 12,
+              "input_chars": 5035,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 3,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 16,
+                "summary_calls": 0,
+                "raw_chars": 8466,
+                "micro_chars": 5035,
+                "final_chars": 5035,
+                "prepare_ms": 0.177
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 13,
+              "input_chars": 5602,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 4,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 16,
+                "summary_calls": 0,
+                "raw_chars": 10038,
+                "micro_chars": 5602,
+                "final_chars": 5602,
+                "prepare_ms": 0.268
+              }
+            },
+            {
+              "purpose": "summary",
+              "round": 14,
+              "input_chars": 6223
+            },
+            {
+              "purpose": "summary",
+              "round": 14,
+              "input_chars": 2909
+            },
+            {
+              "purpose": "agent",
+              "round": 14,
+              "input_chars": 4509,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 4,
+                "notices_trimmed": 0,
+                "compaction": "sync",
+                "through_id": 37,
+                "summary_calls": 2,
+                "raw_chars": 11275,
+                "micro_chars": 6839,
+                "final_chars": 4509,
+                "prepare_ms": 63.095
+              }
+            }
+          ],
+          "boundaries": [
+            {
+              "method": "sync",
+              "through_id": 16,
+              "retained_event_ids": [
+                19,
+                22
+              ],
+              "before_chars": 6444,
+              "after_chars": 4546
+            },
+            {
+              "method": "sync",
+              "through_id": 37,
+              "retained_event_ids": [
+                40,
+                43
+              ],
+              "before_chars": 6839,
+              "after_chars": 4509
+            }
+          ]
+        },
+        {
+          "sample": 3,
+          "passed": true,
+          "answer": "Recovered R17-VERIFIED; public API unchanged.",
+          "error": "",
+          "elapsed_ms": 771.968,
+          "total_input_chars": 75198,
+          "agent_input_chars": 59540,
+          "summary_input_chars": 15658,
+          "agent_requests": 14,
+          "sync_summary_calls": 3,
+          "background_summary_calls": 0,
+          "sync_compactions": 2,
+          "memory_compactions": 0,
+          "discarded_memory_jobs": 0,
+          "offloaded_results": 4,
+          "context_prepare_ms": 95.808,
+          "compaction_prepare_ms": 91.467,
+          "memory_drain_ms": 0,
+          "requests": [
+            {
+              "purpose": "agent",
+              "round": 1,
+              "input_chars": 1448,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 1448,
+                "micro_chars": 1448,
+                "final_chars": 1448,
+                "prepare_ms": 0.146
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 2,
+              "input_chars": 2619,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 2619,
+                "micro_chars": 2619,
+                "final_chars": 2619,
+                "prepare_ms": 0.08
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 3,
+              "input_chars": 3111,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 3111,
+                "micro_chars": 3111,
+                "final_chars": 3111,
+                "prepare_ms": 0.091
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 4,
+              "input_chars": 3870,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 1,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 4683,
+                "micro_chars": 3870,
+                "final_chars": 3870,
+                "prepare_ms": 0.109
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 5,
+              "input_chars": 5234,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 1,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 6047,
+                "micro_chars": 5234,
+                "final_chars": 5234,
+                "prepare_ms": 0.692
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 6,
+              "input_chars": 4513,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 2,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 6539,
+                "micro_chars": 4513,
+                "final_chars": 4513,
+                "prepare_ms": 0.192
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 7,
+              "input_chars": 5080,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 3,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 8111,
+                "micro_chars": 5080,
+                "final_chars": 5080,
+                "prepare_ms": 0.145
+              }
+            },
+            {
+              "purpose": "summary",
+              "round": 8,
+              "input_chars": 6526
+            },
+            {
+              "purpose": "agent",
+              "round": 8,
+              "input_chars": 4546,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 3,
+                "notices_trimmed": 0,
+                "compaction": "sync",
+                "through_id": 16,
+                "summary_calls": 1,
+                "raw_chars": 9475,
+                "micro_chars": 6444,
+                "final_chars": 4546,
+                "prepare_ms": 29.952
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 9,
+              "input_chars": 3825,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 1,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 16,
+                "summary_calls": 0,
+                "raw_chars": 5038,
+                "micro_chars": 3825,
+                "final_chars": 3825,
+                "prepare_ms": 0.16
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 10,
+              "input_chars": 4392,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 2,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 16,
+                "summary_calls": 0,
+                "raw_chars": 6610,
+                "micro_chars": 4392,
+                "final_chars": 4392,
+                "prepare_ms": 0.773
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 11,
+              "input_chars": 5756,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 2,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 16,
+                "summary_calls": 0,
+                "raw_chars": 7974,
+                "micro_chars": 5756,
+                "final_chars": 5756,
+                "prepare_ms": 0.891
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 12,
+              "input_chars": 5035,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 3,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 16,
+                "summary_calls": 0,
+                "raw_chars": 8466,
+                "micro_chars": 5035,
+                "final_chars": 5035,
+                "prepare_ms": 0.808
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 13,
+              "input_chars": 5602,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 4,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 16,
+                "summary_calls": 0,
+                "raw_chars": 10038,
+                "micro_chars": 5602,
+                "final_chars": 5602,
+                "prepare_ms": 0.254
+              }
+            },
+            {
+              "purpose": "summary",
+              "round": 14,
+              "input_chars": 6223
+            },
+            {
+              "purpose": "summary",
+              "round": 14,
+              "input_chars": 2909
+            },
+            {
+              "purpose": "agent",
+              "round": 14,
+              "input_chars": 4509,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 4,
+                "notices_trimmed": 0,
+                "compaction": "sync",
+                "through_id": 37,
+                "summary_calls": 2,
+                "raw_chars": 11275,
+                "micro_chars": 6839,
+                "final_chars": 4509,
+                "prepare_ms": 61.515
+              }
+            }
+          ],
+          "boundaries": [
+            {
+              "method": "sync",
+              "through_id": 16,
+              "retained_event_ids": [
+                19,
+                22
+              ],
+              "before_chars": 6444,
+              "after_chars": 4546
+            },
+            {
+              "method": "sync",
+              "through_id": 37,
+              "retained_event_ids": [
+                40,
+                43
+              ],
+              "before_chars": 6839,
+              "after_chars": 4509
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "layered-memory",
+      "passed_runs": 3,
+      "runs": 3,
+      "median": {
+        "elapsed_ms": 722.182,
+        "total_input_chars": 79176,
+        "agent_input_chars": 62879,
+        "summary_input_chars": 16297,
+        "sync_summary_calls": 0,
+        "background_summary_calls": 5,
+        "sync_compactions": 0,
+        "memory_compactions": 2,
+        "offloaded_results": 4,
+        "context_prepare_ms": 49.639,
+        "compaction_prepare_ms": 13.474,
+        "memory_drain_ms": 0
+      },
+      "samples": [
+        {
+          "sample": 1,
+          "passed": true,
+          "answer": "Recovered R17-VERIFIED; public API unchanged.",
+          "error": "",
+          "elapsed_ms": 722.182,
+          "total_input_chars": 79176,
+          "agent_input_chars": 62879,
+          "summary_input_chars": 16297,
+          "agent_requests": 14,
+          "sync_summary_calls": 0,
+          "background_summary_calls": 5,
+          "sync_compactions": 0,
+          "memory_compactions": 2,
+          "discarded_memory_jobs": 0,
+          "offloaded_results": 4,
+          "context_prepare_ms": 49.639,
+          "compaction_prepare_ms": 18.834,
+          "memory_drain_ms": 0,
+          "requests": [
+            {
+              "purpose": "agent",
+              "round": 1,
+              "input_chars": 1448,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 1448,
+                "micro_chars": 1448,
+                "final_chars": 1448,
+                "prepare_ms": 0.062
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 2,
+              "input_chars": 2619,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 2619,
+                "micro_chars": 2619,
+                "final_chars": 2619,
+                "prepare_ms": 0.07
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 3,
+              "input_chars": 3111,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 3111,
+                "micro_chars": 3111,
+                "final_chars": 3111,
+                "prepare_ms": 0.214
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 4,
+              "input_chars": 3870,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 1,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 4683,
+                "micro_chars": 3870,
+                "final_chars": 3870,
+                "prepare_ms": 0.293
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 5,
+              "input_chars": 5234,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 1,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 6047,
+                "micro_chars": 5234,
+                "final_chars": 5234,
+                "memory_started": true,
+                "prepare_ms": 1.567
+              }
+            },
+            {
+              "purpose": "session_memory",
+              "round": 5,
+              "input_chars": 2685
+            },
+            {
+              "purpose": "agent",
+              "round": 6,
+              "input_chars": 4513,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 2,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 6539,
+                "micro_chars": 4513,
+                "final_chars": 4513,
+                "memory_started": false,
+                "prepare_ms": 6.734
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 7,
+              "input_chars": 5080,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 3,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 8111,
+                "micro_chars": 5080,
+                "final_chars": 5080,
+                "memory_started": true,
+                "prepare_ms": 3.96
+              }
+            },
+            {
+              "purpose": "session_memory",
+              "round": 7,
+              "input_chars": 3812
+            },
+            {
+              "purpose": "agent",
+              "round": 8,
+              "input_chars": 5023,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 3,
+                "notices_trimmed": 0,
+                "compaction": "session_memory",
+                "through_id": 13,
+                "summary_calls": 0,
+                "raw_chars": 9475,
+                "micro_chars": 6444,
+                "final_chars": 5023,
+                "memory_status": "reused",
+                "prepare_ms": 14.464
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 9,
+              "input_chars": 4302,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 1,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 13,
+                "summary_calls": 0,
+                "raw_chars": 5515,
+                "micro_chars": 4302,
+                "final_chars": 4302,
+                "memory_started": true,
+                "prepare_ms": 2.645
+              }
+            },
+            {
+              "purpose": "session_memory",
+              "round": 9,
+              "input_chars": 3022
+            },
+            {
+              "purpose": "agent",
+              "round": 10,
+              "input_chars": 4869,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 2,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 13,
+                "summary_calls": 0,
+                "raw_chars": 7087,
+                "micro_chars": 4869,
+                "final_chars": 4869,
+                "memory_started": false,
+                "prepare_ms": 5.097
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 11,
+              "input_chars": 6233,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 2,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 13,
+                "summary_calls": 0,
+                "raw_chars": 8451,
+                "micro_chars": 6233,
+                "final_chars": 6233,
+                "memory_started": true,
+                "prepare_ms": 0.954
+              }
+            },
+            {
+              "purpose": "session_memory",
+              "round": 11,
+              "input_chars": 2852
+            },
+            {
+              "purpose": "agent",
+              "round": 12,
+              "input_chars": 5512,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 3,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 13,
+                "summary_calls": 0,
+                "raw_chars": 8943,
+                "micro_chars": 5512,
+                "final_chars": 5512,
+                "memory_started": false,
+                "prepare_ms": 3.734
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 13,
+              "input_chars": 6079,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 4,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 13,
+                "summary_calls": 0,
+                "raw_chars": 10515,
+                "micro_chars": 6079,
+                "final_chars": 6079,
+                "memory_started": true,
+                "prepare_ms": 5.475
+              }
+            },
+            {
+              "purpose": "session_memory",
+              "round": 13,
+              "input_chars": 3926
+            },
+            {
+              "purpose": "agent",
+              "round": 14,
+              "input_chars": 4986,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 4,
+                "notices_trimmed": 0,
+                "compaction": "session_memory",
+                "through_id": 44,
+                "summary_calls": 0,
+                "raw_chars": 11752,
+                "micro_chars": 7316,
+                "final_chars": 4986,
+                "memory_status": "reused",
+                "prepare_ms": 4.37
+              }
+            }
+          ],
+          "boundaries": [
+            {
+              "method": "session_memory",
+              "through_id": 13,
+              "retained_event_ids": [
+                17,
+                23,
+                27
+              ],
+              "before_chars": 6444,
+              "after_chars": 5023
+            },
+            {
+              "method": "session_memory",
+              "through_id": 44,
+              "retained_event_ids": [
+                48,
+                54,
+                58
+              ],
+              "before_chars": 7316,
+              "after_chars": 4986
+            }
+          ]
+        },
+        {
+          "sample": 2,
+          "passed": true,
+          "answer": "Recovered R17-VERIFIED; public API unchanged.",
+          "error": "",
+          "elapsed_ms": 739.039,
+          "total_input_chars": 79176,
+          "agent_input_chars": 62879,
+          "summary_input_chars": 16297,
+          "agent_requests": 14,
+          "sync_summary_calls": 0,
+          "background_summary_calls": 5,
+          "sync_compactions": 0,
+          "memory_compactions": 2,
+          "discarded_memory_jobs": 0,
+          "offloaded_results": 4,
+          "context_prepare_ms": 52.213,
+          "compaction_prepare_ms": 13.474,
+          "memory_drain_ms": 0,
+          "requests": [
+            {
+              "purpose": "agent",
+              "round": 1,
+              "input_chars": 1448,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 1448,
+                "micro_chars": 1448,
+                "final_chars": 1448,
+                "prepare_ms": 0.07
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 2,
+              "input_chars": 2619,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 2619,
+                "micro_chars": 2619,
+                "final_chars": 2619,
+                "prepare_ms": 0.09
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 3,
+              "input_chars": 3111,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 3111,
+                "micro_chars": 3111,
+                "final_chars": 3111,
+                "prepare_ms": 0.406
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 4,
+              "input_chars": 3870,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 1,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 4683,
+                "micro_chars": 3870,
+                "final_chars": 3870,
+                "prepare_ms": 0.204
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 5,
+              "input_chars": 5234,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 1,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 6047,
+                "micro_chars": 5234,
+                "final_chars": 5234,
+                "memory_started": true,
+                "prepare_ms": 1.614
+              }
+            },
+            {
+              "purpose": "session_memory",
+              "round": 5,
+              "input_chars": 2685
+            },
+            {
+              "purpose": "agent",
+              "round": 6,
+              "input_chars": 4513,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 2,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 6539,
+                "micro_chars": 4513,
+                "final_chars": 4513,
+                "memory_started": false,
+                "prepare_ms": 7.996
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 7,
+              "input_chars": 5080,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 3,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 8111,
+                "micro_chars": 5080,
+                "final_chars": 5080,
+                "memory_started": true,
+                "prepare_ms": 4.767
+              }
+            },
+            {
+              "purpose": "session_memory",
+              "round": 7,
+              "input_chars": 3812
+            },
+            {
+              "purpose": "agent",
+              "round": 8,
+              "input_chars": 5023,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 3,
+                "notices_trimmed": 0,
+                "compaction": "session_memory",
+                "through_id": 13,
+                "summary_calls": 0,
+                "raw_chars": 9475,
+                "micro_chars": 6444,
+                "final_chars": 5023,
+                "memory_status": "reused",
+                "prepare_ms": 6.416
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 9,
+              "input_chars": 4302,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 1,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 13,
+                "summary_calls": 0,
+                "raw_chars": 5515,
+                "micro_chars": 4302,
+                "final_chars": 4302,
+                "memory_started": true,
+                "prepare_ms": 0.69
+              }
+            },
+            {
+              "purpose": "session_memory",
+              "round": 9,
+              "input_chars": 3022
+            },
+            {
+              "purpose": "agent",
+              "round": 10,
+              "input_chars": 4869,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 2,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 13,
+                "summary_calls": 0,
+                "raw_chars": 7087,
+                "micro_chars": 4869,
+                "final_chars": 4869,
+                "memory_started": false,
+                "prepare_ms": 4.084
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 11,
+              "input_chars": 6233,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 2,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 13,
+                "summary_calls": 0,
+                "raw_chars": 8451,
+                "micro_chars": 6233,
+                "final_chars": 6233,
+                "memory_started": true,
+                "prepare_ms": 4.31
+              }
+            },
+            {
+              "purpose": "session_memory",
+              "round": 11,
+              "input_chars": 2852
+            },
+            {
+              "purpose": "agent",
+              "round": 12,
+              "input_chars": 5512,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 3,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 13,
+                "summary_calls": 0,
+                "raw_chars": 8943,
+                "micro_chars": 5512,
+                "final_chars": 5512,
+                "memory_started": false,
+                "prepare_ms": 9.777
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 13,
+              "input_chars": 6079,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 4,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 13,
+                "summary_calls": 0,
+                "raw_chars": 10515,
+                "micro_chars": 6079,
+                "final_chars": 6079,
+                "memory_started": true,
+                "prepare_ms": 4.731
+              }
+            },
+            {
+              "purpose": "session_memory",
+              "round": 13,
+              "input_chars": 3926
+            },
+            {
+              "purpose": "agent",
+              "round": 14,
+              "input_chars": 4986,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 4,
+                "notices_trimmed": 0,
+                "compaction": "session_memory",
+                "through_id": 44,
+                "summary_calls": 0,
+                "raw_chars": 11752,
+                "micro_chars": 7316,
+                "final_chars": 4986,
+                "memory_status": "reused",
+                "prepare_ms": 7.058
+              }
+            }
+          ],
+          "boundaries": [
+            {
+              "method": "session_memory",
+              "through_id": 13,
+              "retained_event_ids": [
+                17,
+                23,
+                27
+              ],
+              "before_chars": 6444,
+              "after_chars": 5023
+            },
+            {
+              "method": "session_memory",
+              "through_id": 44,
+              "retained_event_ids": [
+                48,
+                54,
+                58
+              ],
+              "before_chars": 7316,
+              "after_chars": 4986
+            }
+          ]
+        },
+        {
+          "sample": 3,
+          "passed": true,
+          "answer": "Recovered R17-VERIFIED; public API unchanged.",
+          "error": "",
+          "elapsed_ms": 684.186,
+          "total_input_chars": 79176,
+          "agent_input_chars": 62879,
+          "summary_input_chars": 16297,
+          "agent_requests": 14,
+          "sync_summary_calls": 0,
+          "background_summary_calls": 5,
+          "sync_compactions": 0,
+          "memory_compactions": 2,
+          "discarded_memory_jobs": 0,
+          "offloaded_results": 4,
+          "context_prepare_ms": 33.402,
+          "compaction_prepare_ms": 10.445,
+          "memory_drain_ms": 0,
+          "requests": [
+            {
+              "purpose": "agent",
+              "round": 1,
+              "input_chars": 1448,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 1448,
+                "micro_chars": 1448,
+                "final_chars": 1448,
+                "prepare_ms": 0.078
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 2,
+              "input_chars": 2619,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 2619,
+                "micro_chars": 2619,
+                "final_chars": 2619,
+                "prepare_ms": 0.107
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 3,
+              "input_chars": 3111,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 0,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 3111,
+                "micro_chars": 3111,
+                "final_chars": 3111,
+                "prepare_ms": 0.079
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 4,
+              "input_chars": 3870,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 1,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 4683,
+                "micro_chars": 3870,
+                "final_chars": 3870,
+                "prepare_ms": 0.733
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 5,
+              "input_chars": 5234,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 1,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 6047,
+                "micro_chars": 5234,
+                "final_chars": 5234,
+                "memory_started": true,
+                "prepare_ms": 2.938
+              }
+            },
+            {
+              "purpose": "session_memory",
+              "round": 5,
+              "input_chars": 2685
+            },
+            {
+              "purpose": "agent",
+              "round": 6,
+              "input_chars": 4513,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 2,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 6539,
+                "micro_chars": 4513,
+                "final_chars": 4513,
+                "memory_started": false,
+                "prepare_ms": 5.864
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 7,
+              "input_chars": 5080,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 3,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 0,
+                "summary_calls": 0,
+                "raw_chars": 8111,
+                "micro_chars": 5080,
+                "final_chars": 5080,
+                "memory_started": true,
+                "prepare_ms": 0.943
+              }
+            },
+            {
+              "purpose": "session_memory",
+              "round": 7,
+              "input_chars": 3812
+            },
+            {
+              "purpose": "agent",
+              "round": 8,
+              "input_chars": 5023,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 3,
+                "notices_trimmed": 0,
+                "compaction": "session_memory",
+                "through_id": 13,
+                "summary_calls": 0,
+                "raw_chars": 9475,
+                "micro_chars": 6444,
+                "final_chars": 5023,
+                "memory_status": "reused",
+                "prepare_ms": 5.479
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 9,
+              "input_chars": 4302,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 1,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 13,
+                "summary_calls": 0,
+                "raw_chars": 5515,
+                "micro_chars": 4302,
+                "final_chars": 4302,
+                "memory_started": true,
+                "prepare_ms": 0.737
+              }
+            },
+            {
+              "purpose": "session_memory",
+              "round": 9,
+              "input_chars": 3022
+            },
+            {
+              "purpose": "agent",
+              "round": 10,
+              "input_chars": 4869,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 2,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 13,
+                "summary_calls": 0,
+                "raw_chars": 7087,
+                "micro_chars": 4869,
+                "final_chars": 4869,
+                "memory_started": false,
+                "prepare_ms": 4.049
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 11,
+              "input_chars": 6233,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 2,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 13,
+                "summary_calls": 0,
+                "raw_chars": 8451,
+                "micro_chars": 6233,
+                "final_chars": 6233,
+                "memory_started": true,
+                "prepare_ms": 1.371
+              }
+            },
+            {
+              "purpose": "session_memory",
+              "round": 11,
+              "input_chars": 2852
+            },
+            {
+              "purpose": "agent",
+              "round": 12,
+              "input_chars": 5512,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 3,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 13,
+                "summary_calls": 0,
+                "raw_chars": 8943,
+                "micro_chars": 5512,
+                "final_chars": 5512,
+                "memory_started": false,
+                "prepare_ms": 5.068
+              }
+            },
+            {
+              "purpose": "agent",
+              "round": 13,
+              "input_chars": 6079,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 4,
+                "notices_trimmed": 0,
+                "compaction": "none",
+                "through_id": 13,
+                "summary_calls": 0,
+                "raw_chars": 10515,
+                "micro_chars": 6079,
+                "final_chars": 6079,
+                "memory_started": true,
+                "prepare_ms": 0.99
+              }
+            },
+            {
+              "purpose": "session_memory",
+              "round": 13,
+              "input_chars": 3926
+            },
+            {
+              "purpose": "agent",
+              "round": 14,
+              "input_chars": 4986,
+              "context": {
+                "strategy": "layered",
+                "hard_limit_chars": 7200,
+                "soft_limit_chars": 6300,
+                "micro_replaced": 4,
+                "notices_trimmed": 0,
+                "compaction": "session_memory",
+                "through_id": 44,
+                "summary_calls": 0,
+                "raw_chars": 11752,
+                "micro_chars": 7316,
+                "final_chars": 4986,
+                "memory_status": "reused",
+                "prepare_ms": 4.966
+              }
+            }
+          ],
+          "boundaries": [
+            {
+              "method": "session_memory",
+              "through_id": 13,
+              "retained_event_ids": [
+                17,
+                23,
+                27
+              ],
+              "before_chars": 6444,
+              "after_chars": 5023
+            },
+            {
+              "method": "session_memory",
+              "through_id": 44,
+              "retained_event_ids": [
+                48,
+                54,
+                58
+              ],
+              "before_chars": 7316,
+              "after_chars": 4986
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

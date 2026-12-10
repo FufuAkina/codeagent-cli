@@ -2,6 +2,7 @@ import json
 import sys
 from collections.abc import Callable
 from contextlib import ExitStack
+from dataclasses import replace
 from datetime import datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -9,6 +10,7 @@ from tempfile import TemporaryDirectory
 from .context import ContextWindow
 from .harness import Harness
 from .mcp import StdioMCP
+from .memory import TEST_COMMAND_RULE, EvidenceRef, MemoryProposal
 from .protocol import AgentError, Reply, ToolCall
 from .store import Session, dumps
 
@@ -297,3 +299,153 @@ def run_demo(*, full: bool, trace: Callable[[Session], object]) -> None:
         print(answer)
         print('\nTrace (offline scripted model):')
         trace(agent.session)
+
+
+def run_search_demo(trace: Callable[[Session], object]) -> None:
+    """在离线演示中发现本地 MCP 工具，并在下一轮调用。"""
+    with ExitStack() as stack:
+        root = Path(
+            stack.enter_context(
+                TemporaryDirectory(prefix='.codeagent-search-', dir=Path.cwd())
+            )
+        )
+        project = Path(__file__).resolve().parents[1]
+        server = stack.enter_context(
+            StdioMCP('notes', [sys.executable, '-m', 'codeagent.example_mcp'], project)
+        )
+        target_tool_name = 'mcp__notes__lookup'
+        round_number = 0
+
+        def model(messages: list[dict], schemas: list[dict]) -> Reply:
+            nonlocal round_number
+            visible_tool_names = {schema['function']['name'] for schema in schemas}
+            round_number += 1
+            if round_number == 1:
+                assert target_tool_name not in visible_tool_names
+                assert 'tool_search' in visible_tool_names
+                return Reply(
+                    calls=(
+                        ToolCall(
+                            'discover', 'tool_search', dumps({'query': '+notes lookup'})
+                        ),
+                    )
+                )
+            if round_number == 2:
+                assert target_tool_name in visible_tool_names
+                assert (
+                    target_tool_name
+                    in json.loads(messages[-1]['content'])['output']['matches']
+                )
+                return Reply(
+                    calls=(
+                        ToolCall(
+                            'lookup', target_tool_name, dumps({'topic': 'pytest'})
+                        ),
+                    )
+                )
+            result = json.loads(messages[-1]['content'])
+            assert result['ok'] and messages[-1]['tool_call_id'] == 'lookup'
+            return Reply(result['output']['text'][0])
+
+        harness = stack.enter_context(
+            Harness(
+                root,
+                model,
+                mcp_tools=server.tools(),
+                start_clock=False,
+                tool_search=True,
+            )
+        )
+        agent = harness.agent('demo-search')
+        print(agent.run('Find the parser testing note.'))
+        print('\nTrace (offline scripted model, real local MCP):')
+        trace(agent.session)
+
+
+def run_memory_demo(trace: Callable[[Session], object]) -> None:
+    """对照一次成功验证与长期确认，再检查新会话的实际执行。"""
+    with TemporaryDirectory(
+        prefix='.codeagent-demo-memory-', dir=Path.cwd()
+    ) as directory:
+        root = Path(directory)
+        test_command = [sys.executable, '-c', 'print("verified unit check")']
+        rule_content = dumps(test_command)
+        follow_up_prompt = 'Run the project tests using the current rule.'
+
+        def model(messages: list[dict], schemas: list[dict]) -> Reply:
+            if messages[-1]['role'] == 'tool':
+                result = json.loads(messages[-1]['content'])
+                assert result['ok'] and result['output']['passed']
+                return Reply('Test command completed.')
+            if messages[-1]['content'] == follow_up_prompt:
+                assert dumps(rule_content) in messages[0]['content']
+            return Reply(calls=(ToolCall('check', 'run_check', '{}'),))
+
+        with Harness(
+            root,
+            model,
+            allow_memory_write=True,
+            test_command=test_command,
+            start_clock=False,
+        ) as runtime:
+            memory = runtime.memory
+            memory.remember(TEST_COMMAND_RULE, 'pytest')
+            once = runtime.agent('once')
+            once.run('Run the tests using this temporary command once.')
+            exchange = next(
+                event for event in once.session.events if event['kind'] == 'exchange'
+            )
+            temporary = MemoryProposal(
+                repo_id=memory.repo_id,
+                proposal_id='temporary-run',
+                fact_key=TEST_COMMAND_RULE,
+                base_version=1,
+                content=rule_content,
+                source=EvidenceRef('once', exchange['id']),
+            )
+            rejected = memory.publish(temporary)
+            assert rejected['status'] == 'invalid_evidence'
+            assert memory.history(TEST_COMMAND_RULE)['active_version'] == 1
+            print('One-off successful test: invalid_evidence, active version v1.')
+
+            evidence = memory.record_rule(
+                'confirmation', TEST_COMMAND_RULE, rule_content
+            )
+            proposal = memory.proposals(evidence.session_id)[0]
+            maintenance = runtime.agent('maintenance')
+            job = maintenance.tools.execute(
+                'memory_review', dumps({'session_id': evidence.session_id})
+            ).payload
+            assert job['ok']
+            status = runtime.jobs.status(job['output']['job_id'], wait_ms=3000)
+            assert status['status'] == 'done'
+            assert status['result'][0]['status'] == 'applied'
+            print(
+                f'Confirmed rule: applied v2 from {evidence.session_id}#{evidence.event_id}.'
+            )
+            retry = memory.publish(proposal)
+            stale = memory.publish(replace(proposal, proposal_id='stale-worker'))
+            assert retry['status'] == 'already_applied' and retry['version'] == 2
+            assert stale == {'status': 'stale_proposal', 'active_version': 2}
+            print(
+                'Retry: already_applied. Different proposal based on v1: stale_proposal.'
+            )
+
+            follow_up = runtime.agent('follow-up')
+            follow_up.run(follow_up_prompt)
+            request = next(
+                event
+                for event in follow_up.session.events
+                if event['kind'] == 'request'
+            )
+            assert request['memory']['notes'][0]['version'] == 2
+            exchange = next(
+                event
+                for event in follow_up.session.events
+                if event['kind'] == 'exchange'
+            )
+            outcome = json.loads(follow_up.session.result_at(exchange['id'], 'check'))
+            assert outcome['output']['argv'] == test_command
+            assert outcome['output']['memory_rule']['version'] == 2
+            print('New session: recalled v2 and verified the executed argv.')
+            trace(follow_up.session)

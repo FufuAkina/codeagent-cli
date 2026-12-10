@@ -1,1 +1,1 @@
-"""A small, observable coding-agent harness."""
+"""提供执行追踪的轻量级 Coding Agent 框架。"""

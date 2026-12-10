@@ -69,15 +69,28 @@ class DeepSeek:
             raise AgentError('DeepSeek returned an invalid completion') from exc
 
 
-def decode_reply(payload: dict) -> Reply:
-    choice = payload['choices'][0]
+def decode_reply(payload: object) -> Reply:
+    if not isinstance(payload, dict):
+        raise ValueError('completion must be an object')
+    choices = payload.get('choices')
+    if not isinstance(choices, list) or not choices or not isinstance(choices[0], dict):
+        raise ValueError('completion must contain a choice object')
+    choice = choices[0]
     finish_reason = choice.get('finish_reason')
-    if finish_reason not in {'stop', 'tool_calls'}:
+    if finish_reason not in ('stop', 'tool_calls'):
         raise AgentError(f'model did not finish normally: {finish_reason}')
     message = choice['message']
-    text = message.get('content') or ''
+    if not isinstance(message, dict):
+        raise ValueError('completion message must be an object')
+    text = message.get('content')
+    if text is not None and not isinstance(text, str):
+        raise ValueError('non-text completion')
+
+    tool_calls = message.get('tool_calls')
+    if tool_calls is not None and not isinstance(tool_calls, list):
+        raise ValueError('tool_calls must be an array')
     calls = []
-    for item in message.get('tool_calls') or []:
+    for item in tool_calls or []:
         call_id = item['id']
         function = item['function']
         call = ToolCall(call_id, function['name'], function['arguments'])
@@ -86,13 +99,15 @@ def decode_reply(payload: dict) -> Reply:
         ):
             raise ValueError('malformed tool call')
         calls.append(call)
-    if not isinstance(text, str):
-        raise ValueError('non-text completion')
     if finish_reason == 'tool_calls' and not calls:
         raise ValueError('tool_calls completion has no calls')
-    usage = {
+
+    usage = payload.get('usage')
+    if usage is not None and not isinstance(usage, dict):
+        raise ValueError('usage must be an object')
+    usage_counts = {
         name: value
-        for name, value in (payload.get('usage') or {}).items()
+        for name, value in (usage or {}).items()
         if type(value) is int and value >= 0
     }
-    return Reply(text, tuple(calls), usage)
+    return Reply(text or '', tuple(calls), usage_counts)

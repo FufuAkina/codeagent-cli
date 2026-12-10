@@ -155,7 +155,7 @@ class ArchitectureTests(TestCase):
             session.record(
                 'user', messages=[{'role': 'user', 'content': 'Earlier work.'}]
             )
-            for _ in range(3):
+            for _ in range(6):
                 session.record(
                     'answer',
                     messages=[{'role': 'assistant', 'content': 'old analysis ' * 45}],
@@ -175,11 +175,18 @@ class ArchitectureTests(TestCase):
             )
             self.assertEqual(agent.run('Preserve the API.'), 'Done.')
             requests = [e for e in session.events if e['kind'] == 'request']
-            self.assertEqual(len(requests), 2)
-            summary_request, agent_request = requests
-            self.assertEqual(summary_request['purpose'], 'summary')
-            self.assertEqual(summary_request['tool_names'], [])
-            self.assertEqual(summary_request['turn_id'], agent_request['turn_id'])
+            # 每批摘要覆盖完整事件，各次模型调用都应计入同一个用户轮。
+            summaries = requests[:-1]
+            self.assertGreater(len(summaries), 1)
+            self.assertTrue(
+                all(
+                    e['purpose'] == 'summary' and e['tool_names'] == []
+                    for e in summaries
+                )
+            )
+            self.assertTrue(
+                all(e['turn_id'] == requests[-1]['turn_id'] for e in summaries)
+            )
             self.assertEqual(requests[-1]['purpose'], 'agent')
             self.assertEqual(requests[-1]['tool_names'], ['example'])
             self.assertEqual(
@@ -188,5 +195,5 @@ class ArchitectureTests(TestCase):
                     for e in session.events
                     if e['kind'] == 'model'
                 ),
-                100,
+                70 * len(summaries) + 30,
             )

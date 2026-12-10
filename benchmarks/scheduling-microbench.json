@@ -1,0 +1,65 @@
+{
+  "workload": "simulated blocking I/O; not a model/task benchmark",
+  "python": "3.11.2",
+  "platform": "win32",
+  "results": [
+    {
+      "case": "read-only",
+      "calls": 8,
+      "runs": 7,
+      "workers": 4,
+      "serial_p50_ms": 284.483,
+      "parallel_p50_ms": 94.972,
+      "reduction_pct": 66.6,
+      "peak_slots": 4,
+      "matching_runs": 7,
+      "serial_samples_ms": [
+        283.792,
+        284.116,
+        284.292,
+        285.43,
+        285.798,
+        284.483,
+        284.697
+      ],
+      "parallel_samples_ms": [
+        93.397,
+        92.638,
+        97.119,
+        97.249,
+        97.704,
+        94.972,
+        93.793
+      ]
+    },
+    {
+      "case": "mixed",
+      "calls": 9,
+      "runs": 7,
+      "workers": 4,
+      "serial_p50_ms": 317.314,
+      "parallel_p50_ms": 216.636,
+      "reduction_pct": 31.7,
+      "peak_slots": 3,
+      "matching_runs": 7,
+      "serial_samples_ms": [
+        316.166,
+        317.34,
+        317.566,
+        316.453,
+        318.035,
+        315.806,
+        317.314
+      ],
+      "parallel_samples_ms": [
+        217.757,
+        215.297,
+        217.321,
+        215.983,
+        216.906,
+        214.725,
+        216.636
+      ]
+    }
+  ]
+}

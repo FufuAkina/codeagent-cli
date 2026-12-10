@@ -1,9 +1,11 @@
 import json
 import os
-from collections.abc import Callable, Iterable, Iterator
+from collections.abc import Callable, Collection, Iterable, Iterator
+from copy import deepcopy
 from dataclasses import dataclass
 from itertools import islice
 from pathlib import Path, PureWindowsPath
+from threading import Lock
 from time import perf_counter
 
 from .store import dumps, replace_text
@@ -11,6 +13,22 @@ from .store import dumps, replace_text
 
 class ToolError(ValueError):
     """可返回给模型、由模型尝试恢复的预期工具错误。"""
+
+    def __init__(self, message: str, *, code: str = 'tool_error') -> None:
+        super().__init__(message)
+        self.code = code
+
+
+def command_argv(value: object) -> list[str]:
+    if (
+        not isinstance(value, list)
+        or not value
+        or any(not isinstance(part, str) or not part for part in value)
+    ):
+        raise ValueError('expected a JSON array of executable and argument strings')
+    if Path(value[0]).suffix.lower() in {'.bat', '.cmd'}:
+        raise ValueError('select a native executable or Python, not a shell script')
+    return value
 
 
 def object_schema(properties: dict | None = None, required: Iterable[str] = ()) -> dict:
@@ -93,11 +111,26 @@ def validate(schema: dict, value: object, path: str = 'arguments') -> None:
 
 @dataclass(frozen=True)
 class Tool:
+    """工具声明、执行函数和供宿主调度使用的元数据。"""
+
     name: str
     description: str
     schema: dict
     handler: Callable[..., object]
     permission: str = 'read'
+    concurrency_safe: bool | Callable[[dict], bool] = False
+    deferred: bool = False
+    search_hint: str = ''
+    health_check: Callable[[], bool] | None = None
+
+    def is_available(self) -> bool:
+        return self.health_check is None or self.health_check()
+
+    def is_concurrency_safe(self, arguments: dict) -> bool:
+        policy = self.concurrency_safe
+        if callable(policy):
+            return bool(policy(arguments))
+        return bool(policy)
 
     def declaration(self) -> dict:
         return {
@@ -105,7 +138,7 @@ class Tool:
             'function': {
                 'name': self.name,
                 'description': self.description,
-                'parameters': self.schema,
+                'parameters': deepcopy(self.schema),
             },
         }
 
@@ -114,6 +147,12 @@ class Tool:
 class Outcome:
     payload: dict
     elapsed_ms: float
+
+
+@dataclass(frozen=True)
+class ToolPoolSnapshot:
+    version: int
+    tools: tuple[Tool, ...]
 
 
 class Registry:
@@ -126,49 +165,142 @@ class Registry:
         after: Iterable[Callable[[str, bool], object]] = (),
     ) -> None:
         self.tools: dict[str, Tool] = {}
+        self._pool_lock = Lock()
+        self._pool_version = 0
+        self._pool_signature: tuple[frozenset[str], tuple[tuple[int, str], ...]] | None = None
         for tool in tools:
             self.add(tool)
         self.allowed = frozenset(allowed)
         self.before, self.after = tuple(before), tuple(after)
 
     def add(self, tool: Tool) -> None:
-        if tool.name in self.tools:
-            raise ValueError(f'duplicate tool name: {tool.name}')
-        self.tools[tool.name] = tool
+        with self._pool_lock:
+            if tool.name in self.tools:
+                raise ValueError(f'duplicate tool name: {tool.name}')
+            self.tools[tool.name] = tool
+
+    def replace(self, tool: Tool) -> None:
+        with self._pool_lock:
+            if tool.name not in self.tools:
+                raise ValueError(f'unknown tool: {tool.name}')
+            self.tools[tool.name] = tool
+
+    def _available(self, allowed: Collection[str]) -> list[Tool]:
+        return sorted(
+            (
+                tool
+                for tool in self.tools.values()
+                if tool.permission in allowed and tool.is_available()
+            ),
+            key=lambda tool: (tool.permission == 'mcp', tool.name),
+        )
 
     def available(self) -> list[Tool]:
-        return [tool for tool in self.tools.values() if tool.permission in self.allowed]
+        with self._pool_lock:
+            return self._available(self.allowed)
+
+    def snapshot(self) -> ToolPoolSnapshot:
+        with self._pool_lock:
+            allowed = frozenset(self.allowed)
+            available = tuple(self._available(allowed))
+            # 身份覆盖 handler 更新，序列化内容也捕获同名 Schema 的原地修改。
+            signature = (
+                allowed,
+                tuple((id(tool), dumps(tool.schema)) for tool in available),
+            )
+            if signature != self._pool_signature:
+                self._pool_version += 1
+                self._pool_signature = signature
+            return ToolPoolSnapshot(self._pool_version, available)
 
     def schemas(self) -> list[dict]:
         # 声明阶段过滤工具，执行时仍需检查权限。
         return [tool.declaration() for tool in self.available()]
 
-    def _resolve(self, name: str, raw_arguments: str):
-        tool = self.tools.get(name)
-        if tool is None:
-            raise ToolError(f'unknown tool: {name}')
+    @staticmethod
+    def _parse_arguments(tool: Tool, raw_arguments: str) -> dict:
         if len(raw_arguments) > 64_000:
-            raise ToolError('tool arguments exceed the size limit')
-        arguments = json.loads(raw_arguments)
-        validate(tool.schema, arguments)
-        return tool, arguments
+            raise ToolError(
+                'tool arguments exceed the size limit', code='invalid_arguments'
+            )
+        try:
+            arguments = json.loads(raw_arguments)
+        except (ValueError, RecursionError) as exc:
+            raise ToolError('invalid tool arguments JSON', code='invalid_arguments') from exc
+        Registry._validate_arguments(tool, arguments)
+        return arguments
 
-    def execute(self, name: str, raw_arguments: str) -> Outcome:
+    @staticmethod
+    def _validate_arguments(tool: Tool, arguments: object) -> None:
+        if not isinstance(arguments, dict):
+            raise ToolError('tool arguments must be an object', code='invalid_arguments')
+        try:
+            validate(tool.schema, arguments)
+        except (ToolError, RecursionError) as exc:
+            raise ToolError(str(exc), code='invalid_arguments') from exc
+
+    def is_concurrency_safe(self, name: str, raw_arguments: str) -> bool:
+        # 钩子可能修改参数或共享状态，启用时退回串行调度。
+        if self.before or self.after:
+            return False
+        try:
+            tool = self.tools[name]
+            if (
+                tool.permission not in {'read', 'mcp'}
+                or tool.permission not in self.allowed
+                or not tool.is_available()
+            ):
+                return False
+            return tool.is_concurrency_safe(self._parse_arguments(tool, raw_arguments))
+        except Exception:
+            # 预判失败的调用独占调度，执行阶段仍负责生成配对的错误结果。
+            return False
+
+    def execute(
+        self,
+        name: str,
+        raw_arguments: str,
+        *,
+        visible_names: Collection[str] | None = None,
+    ) -> Outcome:
         started_at = perf_counter()
         try:
-            tool, arguments = self._resolve(name, raw_arguments)
+            tool = self.tools.get(name)
+            if tool is None:
+                raise ToolError(f'unknown tool: {name}', code='unknown_tool')
+            if not tool.is_available():
+                raise ToolError(f'tool is unavailable: {name}', code='tool_unavailable')
+            if visible_names is not None and name not in visible_names:
+                raise ToolError(
+                    'tool was not declared in this request; use tool_search if available '
+                    'and wait for the next request',
+                    code='not_declared',
+                )
+            arguments = self._parse_arguments(tool, raw_arguments)
             for hook in self.before:
                 rewritten_arguments = hook(tool, arguments)
                 if rewritten_arguments is not None:
                     arguments = rewritten_arguments
             # 前置钩子可以改写参数，执行前要验证最终值。
-            validate(tool.schema, arguments)
+            self._validate_arguments(tool, arguments)
+            # 可见名单只反映本轮声明，实际调用仍要核对当前权限。
             if tool.permission not in self.allowed:
-                raise ToolError(f'permission denied: {tool.permission}')
+                raise ToolError(
+                    f'permission denied: {tool.permission}', code='permission_denied'
+                )
+            if not tool.is_available():
+                raise ToolError(f'tool is unavailable: {name}', code='tool_unavailable')
             payload = {'ok': True, 'output': tool.handler(**arguments)}
-            dumps(payload)  # 检查工具结果是否可序列化为 JSON。
+            try:
+                dumps(payload)
+            except (ValueError, TypeError, RecursionError) as exc:
+                raise ToolError(
+                    'tool result cannot be serialized as JSON', code='invalid_result'
+                ) from exc
+        except ToolError as exc:
+            payload = {'ok': False, 'error': str(exc)[:1000], 'error_code': exc.code}
         except (ValueError, OSError, TypeError, RecursionError) as exc:
-            payload = {'ok': False, 'error': str(exc)[:1000]}
+            payload = {'ok': False, 'error': str(exc)[:1000], 'error_code': 'tool_error'}
         hook_warnings = []
         for hook in self.after:
             try:
@@ -315,6 +447,7 @@ def workspace_tools(workspace: Workspace) -> list[Tool]:
             'List visible files in the workspace.',
             object_schema({'limit': INTEGER}),
             workspace.list_files,
+            concurrency_safe=True,
         ),
         Tool(
             'read_file',
@@ -323,12 +456,14 @@ def workspace_tools(workspace: Workspace) -> list[Tool]:
                 {'path': TEXT, 'start': INTEGER, 'lines': INTEGER}, ('path',)
             ),
             workspace.read_file,
+            concurrency_safe=True,
         ),
         Tool(
             'search_text',
             'Find literal text in workspace files.',
             object_schema({'query': TEXT, 'limit': INTEGER}, ('query',)),
             workspace.search_text,
+            concurrency_safe=True,
         ),
         Tool(
             'edit_file',

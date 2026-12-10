@@ -1,0 +1,161 @@
+{
+  "mode": "offline",
+  "logs_per_task": 12,
+  "input_prices_usd_per_million": null,
+  "results": [
+    {
+      "policy": "eager",
+      "runs": 3,
+      "passed_runs": 3,
+      "median_elapsed_ms": 703.426,
+      "median_input_chars": 79332,
+      "compared_rounds": 39,
+      "preserved_prefix_rounds": 12,
+      "usage": {
+        "requests": 51,
+        "with_cache_usage": 0,
+        "hit_tokens": null,
+        "miss_tokens": null,
+        "input_tokens": null,
+        "hit_token_ratio": null
+      },
+      "input_usd_per_passed_task": null,
+      "samples": [
+        {
+          "sample": 1,
+          "passed": true,
+          "error": "",
+          "elapsed_ms": 696.224,
+          "logs_read": 12,
+          "input_chars": 79332,
+          "summary_requests": 3,
+          "compared_rounds": 13,
+          "preserved_prefix_rounds": 4,
+          "usage": {
+            "requests": 17,
+            "with_cache_usage": 0,
+            "hit_tokens": null,
+            "miss_tokens": null,
+            "input_tokens": null,
+            "hit_token_ratio": null
+          }
+        },
+        {
+          "sample": 2,
+          "passed": true,
+          "error": "",
+          "elapsed_ms": 703.426,
+          "logs_read": 12,
+          "input_chars": 79332,
+          "summary_requests": 3,
+          "compared_rounds": 13,
+          "preserved_prefix_rounds": 4,
+          "usage": {
+            "requests": 17,
+            "with_cache_usage": 0,
+            "hit_tokens": null,
+            "miss_tokens": null,
+            "input_tokens": null,
+            "hit_token_ratio": null
+          }
+        },
+        {
+          "sample": 3,
+          "passed": true,
+          "error": "",
+          "elapsed_ms": 814.871,
+          "logs_read": 12,
+          "input_chars": 79332,
+          "summary_requests": 3,
+          "compared_rounds": 13,
+          "preserved_prefix_rounds": 4,
+          "usage": {
+            "requests": 17,
+            "with_cache_usage": 0,
+            "hit_tokens": null,
+            "miss_tokens": null,
+            "input_tokens": null,
+            "hit_token_ratio": null
+          }
+        }
+      ]
+    },
+    {
+      "policy": "budget",
+      "runs": 3,
+      "passed_runs": 3,
+      "median_elapsed_ms": 704.346,
+      "median_input_chars": 82171,
+      "compared_rounds": 39,
+      "preserved_prefix_rounds": 18,
+      "usage": {
+        "requests": 51,
+        "with_cache_usage": 0,
+        "hit_tokens": null,
+        "miss_tokens": null,
+        "input_tokens": null,
+        "hit_token_ratio": null
+      },
+      "input_usd_per_passed_task": null,
+      "samples": [
+        {
+          "sample": 1,
+          "passed": true,
+          "error": "",
+          "elapsed_ms": 702.849,
+          "logs_read": 12,
+          "input_chars": 82171,
+          "summary_requests": 3,
+          "compared_rounds": 13,
+          "preserved_prefix_rounds": 6,
+          "usage": {
+            "requests": 17,
+            "with_cache_usage": 0,
+            "hit_tokens": null,
+            "miss_tokens": null,
+            "input_tokens": null,
+            "hit_token_ratio": null
+          }
+        },
+        {
+          "sample": 2,
+          "passed": true,
+          "error": "",
+          "elapsed_ms": 704.346,
+          "logs_read": 12,
+          "input_chars": 82171,
+          "summary_requests": 3,
+          "compared_rounds": 13,
+          "preserved_prefix_rounds": 6,
+          "usage": {
+            "requests": 17,
+            "with_cache_usage": 0,
+            "hit_tokens": null,
+            "miss_tokens": null,
+            "input_tokens": null,
+            "hit_token_ratio": null
+          }
+        },
+        {
+          "sample": 3,
+          "passed": true,
+          "error": "",
+          "elapsed_ms": 780.422,
+          "logs_read": 12,
+          "input_chars": 82171,
+          "summary_requests": 3,
+          "compared_rounds": 13,
+          "preserved_prefix_rounds": 6,
+          "usage": {
+            "requests": 17,
+            "with_cache_usage": 0,
+            "hit_tokens": null,
+            "miss_tokens": null,
+            "input_tokens": null,
+            "hit_token_ratio": null
+          }
+        }
+      ]
+    }
+  ]
+}

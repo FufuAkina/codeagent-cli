@@ -17,14 +17,14 @@ user → model → exchange: read_file + run_check (failed-tests)
 
 ## 2. 按顺序读三个地方
 
-1. [core.py / Agent.run](../codeagent/core.py)：主循环每次拿到一个 `Reply`。没有调用才可以用文本结束；有调用先检查剩余轮数，再交给 [ToolExecutor](../codeagent/execution.py) 校验批次并按顺序调用 Registry。正常成功与预期工具错误都有配对结果，连同同批 assistant 消息一起写为一条 `exchange`。
+1. [core.py / Agent.run](../codeagent/core.py)：主循环每次拿到一个 `Reply`。没有调用才可以用文本结束；有调用先检查剩余轮数，再交给 [ToolExecutor](../codeagent/execution.py) 校验批次、分组调用 Registry。正常成功与预期工具错误都有配对结果，连同同批 assistant 消息一起写为一条 `exchange`。
 2. [tools.py / Registry.execute](../codeagent/tools.py)：`ToolCall.arguments` 是模型给出的 **JSON 字符串**，不是 Python 实参。用 `json.loads` 解成字典，校验最终参数和权限后才用 `handler(**arguments)` 调用函数。`**` 把字典键展开为关键字参数，参数名必须与 Schema 和 handler 对齐。
 3. [test_agent.py / test_model_observes_tool_result_by_original_id](../tests/test_agent.py)：测试用一个函数代替 API。第一次函数返回 `ToolCall('call_1', …)`；第二次函数检查传进来的请求确实有 `tool_call_id='call_1'`。这样测的是 Harness 的协议，不依赖模型听不听话。
 
 ## 3. 和参考实现对照
 
 - [LCC s02](https://github.com/shareAI-lab/learn-claude-code/blob/main/s02_tool_use/code.py)：找 `TOOLS`、`TOOL_HANDLERS` 和 `agent_loop`。LCC 把声明和函数映射分开放；我们用 Python 的 `Tool` dataclass 把同一个工具的声明、函数和权限放在一起，再从注册表派生请求里的 Schema。
-- [LCC s15](https://github.com/shareAI-lab/learn-claude-code/tree/main/s15_integrated_harness)：看工具外的能力如何挂回一条循环。之后对照本地 Claude Code 的 `query.ts` 中「准备消息 → 调模型 → 交工具执行器」三处，看成熟实现为什么增加了状态边界，而不是复制另一套 Loop。
+- LCC s15 展示如何把工具外的能力挂回一条循环。Claude Code 的公开文档描述了搜集上下文、采取行动、验证结果的同一循环。 [LCC s15](https://github.com/shareAI-lab/learn-claude-code/tree/main/s15_integrated_harness) · [Claude Code 运行机制](https://code.claude.com/docs/en/how-claude-code-works)
 
 **这里做了一个故意的取舍：** [protocol.py](../codeagent/protocol.py) 里的 `Reply` 只表达我们用到的文本、工具调用和 usage，模型接口只有一个方法。它让 DeepSeek 和测试替身能换，不需要为还不存在的多个 Provider 搭插件系统。`ToolCall.to_message()` 用的是 Chat Completions 形状；LCC 使用 Anthropic 的 `tool_use/tool_result` 形状，配对原理相同，不是同一个 API 字段。
 

@@ -14,7 +14,7 @@ class AgentError(RuntimeError):
 
 
 def request_chars(messages: list[dict], tools: list[dict]) -> int:
-    """计算序列化消息与工具声明的字符数。"""
+    """用序列化字符数估计请求体积，供预算检查与 Trace 使用。"""
     return len(dumps({'messages': messages, 'tools': tools}))
 
 
@@ -22,14 +22,22 @@ def request_chars(messages: list[dict], tools: list[dict]) -> int:
 class ModelRequest:
     messages: list[dict]
     tools: list[dict]
+    context_stats: dict = field(default_factory=dict)
+    memory_stats: dict = field(default_factory=dict)
 
     def trace_metadata(self) -> dict:
         # Trace 只保存请求的结构和大小，避免重复写入正文。
-        return {
+        metadata: dict = {
             'message_count': len(self.messages),
             'tool_names': [schema['function']['name'] for schema in self.tools],
+            'schema_chars': len(dumps(self.tools)),
             'input_chars': request_chars(self.messages, self.tools),
         }
+        if self.context_stats:
+            metadata['context'] = self.context_stats
+        if self.memory_stats:
+            metadata['memory'] = self.memory_stats
+        return metadata
 
 
 @dataclass(frozen=True)
